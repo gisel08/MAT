@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntas - Números Primos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Neue', cursive;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: white;
+    }
+    header {
+      background: rgba(0,0,0,0.3);
+      padding: 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    header a { color: white; text-decoration: none; font-weight: bold; }
+    header h1 { 
+      font-family: 'Fredoka One', cursive; 
+      font-size: 2.8rem; 
+      margin: 0.5rem 0;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    }
+    .container { 
+      max-width: 900px; 
+      margin: 2rem auto; 
+      padding: 1rem; 
+    }
+    .card {
+      background: white;
+      color: #333;
+      border-radius: 30px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .pregunta-num { font-size: 1.5rem; color: #764ba2; font-weight: bold; }
+    .pregunta-texto { 
+      font-size: 2rem; 
+      margin: 2rem 0; 
+      font-weight: bold; 
+      color: #333;
+    }
+    .opciones {
+      display: grid;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .opcion-btn {
+      padding: 1.8rem;
+      font-size: 1.6rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .opcion-btn:nth-child(1) { background: #ff6b6b; color: white; }
+    .opcion-btn:nth-child(2) { background: #4ecdc4; color: white; }
+    .opcion-btn:nth-child(3) { background: #45b7d1; color: white; }
+    .opcion-btn:nth-child(4) { background: #f9ca24; color: #333; }
+    .opcion-btn:hover { transform: scale(1.08); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+    .final {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      padding: 3rem;
+      border-radius: 30px;
+    }
+    .boton-repetir {
+      margin: 2rem auto;
+      padding: 1.8rem 4rem;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 2rem;
+      font-family: 'Fredoka One', cursive;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(255,107,107,0.6);
+    }
+    .boton-repetir:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="home.html">Inicio</a>
+    <h1>Preguntas Aleatorias</h1>
+    
+  </header>
+
+  <div class="container">
+    <div id="quiz"></div>
+  </div>
+
+<script>
+
+    const MAX_PREGUNTAS = 10; 
+    
+    let preguntas_seleccionadas = [], indice = 0, correctas = 0;
+
+    fetch('data/leccion-primos.json')
+      .then(r => r.json())
+      .then(data => {
+        // 1. Ordena todas las preguntas del JSON de manera aleatoria.
+        const preguntas_completas = data.preguntas.sort(() => Math.random() - 0.5);
+        
+        // 2. TOMA SOLO LAS PRIMERAS 10 (o MAX_PREGUNTAS) de la lista aleatoria.
+        preguntas_seleccionadas = preguntas_completas.slice(0, MAX_PREGUNTAS); 
+        
+        mostrar();
+      });
+
+    function mostrar() {
+      // Ahora el límite es la longitud del nuevo array "preguntas_seleccionadas" (que es 10)
+      if (indice >= preguntas_seleccionadas.length) {
+        document.getElementById('quiz').innerHTML = `
+          <div class="card final">
+            <h2>¡FELICIDADES!</h2>
+            <p style="font-size:2.5rem;">Acertaste <strong>${correctas}</strong> de ${preguntas_seleccionadas.length}</p>
+            <button class="boton-repetir" onclick="location.reload()">
+              Volver a Practicar
+            </button>
+            <br><br>
+            <a href="home.html" style="color:white; text-decoration:none;">← Volver al inicio</a>
+          </div>`;
+        return;
+      }
+
+      // La lógica ahora usa preguntas_seleccionadas y la variable indice.
+      const p = preguntas_seleccionadas[indice];
+      // Aseguramos que las opciones se mezclen, aunque solo sean "Sí/No".
+      const ops = [...p.opciones].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quiz').innerHTML = `
+        <div class="card">
+          <div class="pregunta-num">Pregunta ${indice + 1} de ${preguntas_seleccionadas.length}</div>
+          <div class="pregunta-texto">${p.pregunta}</div>
+          <div class="opciones">
+            ${ops.map(op => `<button class="opcion-btn" onclick="responder('${op}')">${op}</button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function responder(sel) {
+      if (sel === preguntas_seleccionadas[indice].correcta) correctas++;
+      indice++;
+      mostrar();
+    }
+    window.responder = responder;
+</script>
+</body>
+</html>

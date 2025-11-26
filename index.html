@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Números Primos y Compuestos</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#667eea">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;height:100vh;background:linear-gradient(135deg,#9c27b0,#673ab7);display:flex;align-items:center;justify-content:center;color:white;text-align:center;font-family:'Fredoka One',cursive;}
+    .container{animation:float 4s ease-in-out infinite;}
+    .logo{width:200px;margin-bottom:1rem;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.5));}
+    h1{font-size:4.5rem;margin:0.5rem 0;text-shadow:4px 4px 12px rgba(0,0,0,0.6);}
+    p{font-size:2rem;margin:0.5rem 0;}
+    .loader{width:90px;height:90px;border:10px solid rgba(255,255,255,0.3);border-top:10px solid white;border-radius:50%;animation:spin 1s linear infinite;margin:2rem auto;}
+    small{font-size:1.5rem;opacity:0.9;}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
+    @keyframes spin{to{transform:rotate(360deg);}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="assets/icon-512.png" alt="Logo" class="logo">
+    <h1>Números Primos</h1>
+    <p>y Compuestos</p>
+    <div class="loader"></div>
+    <p>6° Primaria</p>
+    <small>Danna Gisel Pérez Rivera</small>
+  </div>
+  <script>
+    setTimeout(() => location.href = "home.html", 4000);
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/primos-pwa/sw.js', { scope: '/primos-pwa/' })
+          .then(registration => {})
+          .catch(error => {});
+      });
+    }
+  </script>
+</body>
+</html>

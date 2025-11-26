@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección - Números Primos y Compuestos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="styles.css"> 
+  
+</head>
+<body>
+
+  <header>
+    <a href="home.html">Inicio</a>
+    <h1>Lección: Números Primos y Compuestos</h1>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Números Primos y Compuestos</h2>
+
+      <div class="primo">
+        <h3>Número PRIMO</h3>
+        <p>Un número primo es un número mayor que 1 que solo puede dividirse exactamente por dos números distintos: por el 1 y por sí mismo. Es decir, solo tiene exactamente dos divisores.</p>
+        <br><small>( Departamento de Primaria de Santillana Educación S. L. , 2023, p. 53)</small>
+        <p>Ejemplos: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41...</p>
+        <p>¡El 2 es el único número primo par!</p>
+      </div>
+
+      <div class="compuesto">
+        <h3>Número COMPUESTO</h3>
+        <p>Un número compuesto es un número mayor que 1 que tiene más de dos divisores distintos. Esto significa que, además del 1 y de sí mismo, existe por lo menos otro número que lo divide de manera exacta.</p>
+        <br><small>( Departamento de Primaria de Santillana Educación S. L. , 2023, p. 53)</small>
+        <p>Ejemplos: 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 27, 28, 30...</p>
+      </div>
+
+      <div class="importante">
+        ¡El número 1 NO es primo ni compuesto!
+        </div>
+
+      <div class="nota">
+        <strong>¿Por qué el 1 no es primo ni compuesto?</strong><br>
+        Porque solo tiene <strong>un divisor</strong>: él mismo. Un número primo necesita <strong>exactamente dos divisores</strong> y un compuesto necesita <strong>más de dos</strong>. Como el 1 solo tiene uno, no entra en ninguna categoría.
+        <br><small>( Departamento de Primaria de Santillana Educación S. L. , 2023, p. 53)</small>
+      </div>
+
+      <div class="pasos">
+        <h3>¿Cómo saber rápido si un número es primo o compuesto?</h3>
+        
+        <p style="font-size:1.6rem; color:#7b1fa2; font-weight:bold;">
+          ¡Solo hazte estas 3 preguntas!
+        </p>
+
+        <ol>
+          <li>¿El número es <strong>2</strong>?<br>
+              → Sí → <strong>PRIMO</strong> (¡es el único par que lo es!)</li>
+          
+          <li>¿El número es <strong>par</strong> o <strong>termina en 5 o en 0</strong>?<br>
+              (ejemplos: 4, 6, 8, 10, 12, 14, 15, 20, 25, 30…)<br>
+              → Sí → <strong>COMPUESTO</strong> (¡ya terminaste!)</li>
+          
+          <li>¿No es ninguna de las anteriores?<br>
+              Entonces prueba dividirlo solo por estos números:<br>
+              <strong style="color:#d81b60;">3 – 5 – 7 – 11 – 13</strong><br><br>
+              • Si <strong>alguno divide exacto</strong> → <strong>COMPUESTO</strong><br>
+              • Si <strong>ninguno divide exacto</strong> → <strong>PRIMO</strong>
+          </li>
+        </ol>
+        <br><small>( Departamento de Primaria de Santillana Educación S. L. , 2023, p. 53)</small>
+
+
+        <h3 style="color:#d81b60; margin-top:2rem;">Ejemplos súper rápidos</h3>
+        
+        <div class="tabla-responsiva">
+            <table>
+                <tr><th>Número</th><th>Pregunta</th><th>Respuesta</th></tr>
+                <tr><td>15</td><td>¿Termina en 5? → sí</td><td>COMPUESTO</td></tr>
+                <tr><td>28</td><td>¿Es par? → sí</td><td>COMPUESTO</td></tr>
+                <tr><td>23</td><td>No es par ni termina en 5 → probamos 3, 5, 7, 11 → ninguno da exacto</td><td>PRIMO</td></tr>
+                <tr><td>33</td><td>No es par ni termina en 5 → 33 ÷ 3 = 11 (¡exacto!)</td><td>COMPUESTO</td></tr>
+                <tr><td>17</td><td>No es par ni termina en 5 → 17 ÷ 3 no, ÷5 no, ÷7 no → ninguno</td><td>PRIMO</td></tr>
+                <tr><td>19</td><td>No es par ni termina en 5 → probamos hasta 13 → ninguno divide exacto</td><td>PRIMO</td></tr>
+            </table>
+        </div>
+                
+        <p style="font-size:1.6rem; margin-top:2rem; color:#43a047; font-weight:bold;">
+          ¡Con estas 3 preguntas decides cualquier número en menos de 20 segundos!
+        </p>
+      </div>
+
+      <div style="background:#e3f2fd; padding:2rem; border-radius:18px; margin-top:2rem; text-align:center;">
+        <h3>¡Ya estás listo/a!</h3>
+        <p>Ahora sabes definir y descubrir números primos y compuestos como todo un experto.</p>
+        <a href="ejemplo.html" class="boton-prueba" style="margin-top: 1.5rem; display: block;">
+          Refuerza tus conocimientos
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>App educativa creada por <strong>Danna Gisel Pérez Rivera</strong> Departamento de Primaria de Santillana Educación S. L. (2023) Matemáticas 6 Primaria.
+      Santillana.
+    <a href="https://elsextodelatorre.wordpress.com/wp-content/uploads/2014/09/mates-6c2ba.pdf" target="_blank">
+      https://elsextodelatorre.wordpress.com/wp-content/uploads/2014/09/mates-6c2ba.pdf
+    </a></p>
+  </footer>
+
+</body>
+</html>

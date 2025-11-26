@@ -1,0 +1,362 @@
+/* Estilos Base de la Aplicación */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Estilos de la Lección y Reemplazos */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Comic Neue', cursive; 
+}
+
+header {
+    background: #5e35b1;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+header h1 {
+    color: white;
+    margin: 0.5rem 0 0;
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+}
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+}
+
+.card {
+    background: white;
+    border-radius: 25px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.card h2 {
+    color: #d81b60;
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h3 {
+    color: #1976d2;
+    font-size: 1.9rem;
+    margin: 2rem 0 1rem;
+}
+
+.card p {
+    font-size: 1.35rem;
+    line-height: 1.9;
+    margin: 1.2rem 0;
+    color: #444;
+}
+
+.primo {
+    background: #e8f5e9;
+    padding: 1.8rem;
+    border-radius: 18px;
+    border-left: 10px solid #43a047;
+    margin: 2rem 0;
+}
+
+.compuesto {
+    background: #ffebee;
+    padding: 1.8rem;
+    border-radius: 18px;
+    border-left: 10px solid #e53935;
+    margin: 2rem 0;
+}
+
+.importante {
+    background: #fff8e1;
+    padding: 1.5rem;
+    border-radius: 18px;
+    border: 4px dashed #ff8f00;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 2rem 0;
+}
+
+.nota {
+    background: #e1f5fe;
+    padding: 1.8rem;
+    border-radius: 18px;
+    border-left: 8px solid #0277bd;
+    font-size: 1.3rem;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.pasos {
+    background: #f3e5f5;
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2.5rem 0;
+    border-left: 12px solid #7b1fa2;
+}
+
+.pasos ol {
+    font-size: 1.45rem;
+    line-height: 2.3;
+    text-align: left;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding-left: 1rem;
+}
+
+.pasos li {
+    margin-bottom: 1.2rem;
+}
+
+/* === SECCIÓN DE LA TABLA (OPTIMIZADA FINAL) === */
+.tabla-responsiva {
+    overflow-x: auto; /* Permite el desplazamiento horizontal DENTRO de este div */
+    width: 100%; /* Asegura que este div ocupe todo el ancho disponible */
+    margin: 2rem 0;
+}
+
+table {
+    width: auto; 
+    border-collapse: collapse;
+    font-size: 1.3rem; 
+    background: white;
+}
+
+th, td {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    text-align: center;
+    white-space: normal; /* Asegura que el texto se envuelva en las celdas */
+}
+
+/* Reglas de Ancho Fijo/Mínimo para ESCRITORIO (Anchos base) */
+th:nth-child(1), td:nth-child(1) { min-width: 100px; } /* Columna Número */
+th:nth-child(2), td:nth-child(2) { min-width: 300px; } /* Columna Pregunta (más ancha) */
+th:nth-child(3), td:nth-child(3) { min-width: 150px; } /* Columna Respuesta */
+
+/* FIN SECCIÓN DE LA TABLA */
+
+.boton-prueba {
+    display: block;
+    margin: 3rem auto;
+    padding: 1.8rem 4rem;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: 'Fredoka One', cursive;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(255, 107, 107, 0.5);
+    transition: all 0.4s;
+    text-decoration: none;
+}
+
+.boton-prueba:hover {
+    transform: scale(1.1);
+    box-shadow: 0 25px 50px rgba(255, 107, 107, 0.7);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: white;
+    font-size: 1.2rem;
+    background: rgba(0, 0, 0, 0.3);
+    margin-top: 3rem;
+}
+
+footer a {
+    color: #ffeb3b;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.cita {
+    font-size: 1rem;
+    color: #555;
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+/* Estilos Adicionales de la Aplicación (Splash, Loader, Botones Generales) */
+h1 {
+    font-size: 1.8rem;
+}
+
+button {
+    background: #42a5f5;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    margin: 0.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+button:hover {
+    background: #1e88e5;
+}
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+#offline-status {
+    text-align: center;
+    padding: 1rem;
+    font-weight: bold;
+}
+
+.splash {
+    height: 100vh;
+    background: #1e88e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+.splash-container h1 {
+    font-size: 3rem;
+}
+.logo {
+    width: 150px;
+    margin-bottom: 2rem;
+}
+
+.loader {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+.big {
+    width: 100px;
+    height: 100px;
+}
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.opcion {
+    display: block;
+    width: 90%;
+    margin: 1rem auto;
+}
+
+.big-btn {
+    background: linear-gradient(to right, #ff9800, #f57c00);
+    color: white;
+    font-weight: bold;
+    font-size: 1.3rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+    transition: all 0.3s;
+}
+
+.big-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 152, 0, 0.6);
+}
+
+
+/* === MEDIA QUERY PARA CORRECCIONES EN MÓVILES (ancho < 600px) === */
+@media (max-width: 600px) {
+    
+    /* Encabezado: Reducir padding y tamaño de h1 para que el título no sea muy grande */
+    header {
+        padding: 1rem;
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Contenedor Principal: Asegurar que haya un pequeño padding lateral */
+    .container {
+        padding: 1rem 0.5rem;
+        margin: 1rem auto;
+    }
+
+    /* Tarjeta Principal: Reducir padding interno */
+    .card {
+        padding: 1.5rem;
+    }
+
+    /* Títulos dentro de la Tarjeta */
+    .card h2 {
+        font-size: 2rem;
+    }
+    .card h3 {
+        font-size: 1.6rem;
+    }
+
+    /* Texto Normal: Reducir un poco el texto para que fluya mejor */
+    .card p {
+        font-size: 1.15rem;
+        line-height: 1.6;
+    }
+    
+    /* Botón Grande: Asegura que el texto no se corte */
+    .boton-prueba {
+        padding: 1.5rem 2rem; 
+        font-size: 1.5rem;   
+    }
+
+    /* Elementos con mucho padding: Reducir padding interno de los bloques de colores */
+    .primo, .compuesto, .nota, .importante, .pasos {
+        padding: 1rem;
+        margin: 1.5rem 0;
+    }
+    .pasos ol {
+        font-size: 1.2rem;
+    }
+
+    /* === CORRECCIÓN ESPECÍFICA PARA LA TABLA EN MÓVIL === */
+    table {
+        font-size: 0.85rem; /* Reducir aún más el tamaño de la fuente de la tabla en móvil */
+        min-width: unset; 
+    }
+    th, td {
+        padding: 0.5rem; /* Reducir el padding de las celdas */
+    }
+
+    /* Aplicar anchos más ajustados y flexibles para móviles (la suma da aproximadamente 350px, forzando el scroll) */
+    th:nth-child(1), td:nth-child(1) { min-width: 70px; } /* Columna Número */
+    th:nth-child(2), td:nth-child(2) { min-width: 200px; } /* Columna Pregunta (la más ancha) */
+    th:nth-child(3), td:nth-child(3) { min-width: 80px; } /* Columna Respuesta */
+    /* FIN CORRECCIÓN ESPECÍFICA PARA LA TABLA */
+}

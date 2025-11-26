@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo - Primos y Compuestos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #8e44ad, #5f27cd);
+      font-family: 'Comic Neue', cursive;
+      margin: 0;
+      padding: 15px;
+      color: white;
+      min-height: 100vh;
+      text-align: center;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      margin: 10px 0;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      margin: 15px 0 25px;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      max-width: 420px;
+      margin: 20px auto;
+    }
+    .numero-btn {
+      background: white;
+      color: #6a1b9a;
+      font-size: 1.8rem;
+      font-weight: bold;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+    .numero-btn:hover { transform: scale(1.15); background: #f8f8ff; }
+    .numero-btn:active { transform: scale(0.95); }
+
+    .resultado {
+      background: white;
+      color: #333;
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 380px;
+      margin: 30px auto;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      font-size: 1.5rem;
+      line-height: 1.5;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .primo { color: #2e7d32; font-size: 2rem; font-weight: bold; }
+    .compuesto { color: #c62828; font-size: 2rem; font-weight: bold; }
+    .especial { color: #f57c00; font-size: 2rem; font-weight: bold; }
+
+    /* Botón bonito al final */
+    .boton-final {
+      display: block;
+      margin: 25px auto 0;
+      padding: 1.4rem 3.5rem;
+      background: linear-gradient(45deg, #e91e63, #ff4081);
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      text-decoration: none;
+      border-radius: 60px;
+      box-shadow: 0 15px 35px rgba(233, 30, 99, 0.5);
+      transition: all 0.4s;
+    }
+    .boton-final:hover {
+      transform: scale(1.1);
+      box-shadow: 0 25px 50px rgba(233, 30, 99, 0.7);
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="home.html">Inicio</a>
+    <h1>Ejemplo Interactivo</h1>
+    <p class="subtitle">¡Toca un número del 1 al 20!</p>
+  </header>
+
+  <div class="grid">
+    <button class="numero-btn" onclick="verificar(1)">1</button>
+    <button class="numero-btn" onclick="verificar(2)">2</button>
+    <button class="numero-btn" onclick="verificar(3)">3</button>
+    <button class="numero-btn" onclick="verificar(4)">4</button>
+    <button class="numero-btn" onclick="verificar(5)">5</button>
+    <button class="numero-btn" onclick="verificar(6)">6</button>
+    <button class="numero-btn" onclick="verificar(7)">7</button>
+    <button class="numero-btn" onclick="verificar(8)">8</button>
+    <button class="numero-btn" onclick="verificar(9)">9</button>
+    <button class="numero-btn" onclick="verificar(10)">10</button>
+    <button class="numero-btn" onclick="verificar(11)">11</button>
+    <button class="numero-btn" onclick="verificar(12)">12</button>
+    <button class="numero-btn" onclick="verificar(13)">13</button>
+    <button class="numero-btn" onclick="verificar(14)">14</button>
+    <button class="numero-btn" onclick="verificar(15)">15</button>
+    <button class="numero-btn" onclick="verificar(16)">16</button>
+    <button class="numero-btn" onclick="verificar(17)">17</button>
+    <button class="numero-btn" onclick="verificar(18)">18</button>
+    <button class="numero-btn" onclick="verificar(19)">19</button>
+    <button class="numero-btn" onclick="verificar(20)">20</button>
+  </div>
+
+  <div class="resultado" id="resultado">
+    Toca un número para saber si es primo o compuesto
+  </div>
+
+  <!-- Mensaje final + botón hermoso -->
+  <div style="background:#e3f2fd; padding:2rem; border-radius:20px; margin:30px auto; max-width:400px; color:#1565c0;">
+    <h3 style="margin:0 0 10px 0; color:#1976d2; font-family:'Fredoka One', cursive;">¡Ya estás listo/a!</h3>
+    <p style="margin:0; font-size:1.1rem;">Si ya practicaste bastante, ¡ahora demuestra todo lo que sabes!</p>
+    
+    <a href="preguntas.html" class="boton-final">
+      Prueba tus conocimientos
+    </a>
+  </div>
+
+  <footer>
+    App hecha por <strong>Danna Gisel</strong> • 6° Primaria
+  </footer>
+
+  <script>
+    function verificar(n) {
+      const res = document.getElementById('resultado');
+      
+      if (n === 1) {
+        res.innerHTML = `<span class="especial">El 1 NO es primo ni compuesto</span><br>Solo tiene un divisor: él mismo`;
+        return;
+      }
+      if (n === 2) {
+        res.innerHTML = `<span class="primo">¡${n} es PRIMO!</span><br>¡El único par que lo es!`;
+        return;
+      }
+      if (n % 2 === 0 || n % 5 === 0) {
+        const razon = n % 2 === 0 ? "es par" : "termina en 5";
+        res.innerHTML = `<span class="compuesto">${n} es COMPUESTO</span><br>Porque ${razon}`;
+        return;
+      }
+      
+      let esPrimo = true;
+      for (let i = 3; i <= Math.sqrt(n); i += 2) {
+        if (n % i === 0) {
+          esPrimo = false;
+          res.innerHTML = `<span class="compuesto">${n} es COMPUESTO</span><br>Se divide entre ${i}`;
+          break;
+        }
+      }
+      if (esPrimo) {
+        res.innerHTML = `<span class="primo">¡${n} es PRIMO!</span><br>Nadie lo divide (solo 1 y él mismo)`;
+      }
+    }
+  </script>
+
+</body>
+</html>
