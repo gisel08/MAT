@@ -28,15 +28,22 @@
     <p>6° Primaria</p>
     <small>Danna Gisel Pérez Rivera</small>
   </div>
-  <script>
-    setTimeout(() => location.href = "home.html", 4000);
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/primos-pwa/sw.js', { scope: '/primos-pwa/' })
-          .then(registration => {})
-          .catch(error => {});
-      });
-    }
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js') // ← Ruta relativa
+        .then(function(registration) {
+          console.log('SW registrado correctamente:', registration.scope);
+        })
+        .catch(function(error) {
+          console.log('Error registrando SW:', error);
+        });
+    });
+  }
+  
+  setTimeout(() => location.href = "home.html", 4000);
+</script>
+
   </script>
 </body>
 </html>

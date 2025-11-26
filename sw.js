@@ -1,67 +1,88 @@
-const CACHE_STATIC = 'MAT-static-v10';
-const CACHE_DYNAMIC = 'MAT-dynamic-v1';
-
-const BASE = '/MAT';
+const CACHE_STATIC = 'primos-static-v12'; // Nueva versión
+const CACHE_DYNAMIC = 'primos-dynamic-v2';
 
 const FILES = [
-  `${BASE}/index.html`,
-  `${BASE}/home.html`,
-  `${BASE}/leccion.html`,
-  `${BASE}/ejemplo.html`,
-  `${BASE}/preguntas.html`,
-  `${BASE}/manifest.json`,
-  `${BASE}/assets/icon-512.png`, 
-  `${BASE}/assets/icon-192.png`, 
-  `${BASE}/styles.css`
+  './',
+  './index.html',
+  './home.html',
+  './leccion.html', 
+  './ejemplo.html',
+  './preguntas.html',
+  './manifest.json',
+  './styles.css',
+  './script.js',
+  './sw.js',
+  './assets/icon-512.png',
+  './assets/icon-192.png',
+  './data/leccion-primos.json'
 ];
 
 self.addEventListener('install', e => {
+  console.log('🔄 Service Worker: Instalando...');
   e.waitUntil(
     caches.open(CACHE_STATIC)
-      .then(cache => cache.addAll(FILES))
-      .then(() => self.skipWaiting())
+      .then(cache => {
+        console.log('📦 Cacheando archivos estáticos');
+        return cache.addAll(FILES);
+      })
+      .then(() => {
+        console.log('✅ Todos los archivos cacheados');
+        return self.skipWaiting();
+      })
       .catch(error => {
-        console.error('Fallo al cachear archivos:', error);
+        console.error('❌ Fallo al cachear:', error);
       })
   );
 });
 
 self.addEventListener('activate', e => {
-  const whitelist = [CACHE_STATIC, CACHE_DYNAMIC];
+  console.log('🎯 Service Worker: Activado');
   e.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
         keys.map(key => {
-          if (!whitelist.includes(key)) {
+          if (key !== CACHE_STATIC && key !== CACHE_DYNAMIC) {
+            console.log('🗑️ Eliminando cache viejo:', key);
             return caches.delete(key);
           }
         })
       )
-    ).then(() => self.clients.claim())
+    ).then(() => {
+      console.log('🚀 Service Worker listo');
+      return self.clients.claim();
+    })
   );
 });
 
 self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request).then(cacheRes => {
-      return (
-        cacheRes ||
-        fetch(e.request)
-          .then(fetchRes => {
+      // Si está en cache, devolverlo
+      if (cacheRes) {
+        console.log('📂 Sirviendo desde cache:', e.request.url);
+        return cacheRes;
+      }
+      
+      // Si no está en cache, hacer fetch y cachear
+      return fetch(e.request)
+        .then(fetchRes => {
+          // Solo cachear requests GET exitosas
+          if (fetchRes.status === 200 && e.request.method === 'GET') {
             return caches.open(CACHE_DYNAMIC).then(cache => {
-              const isHttp = e.request.url.startsWith('http');
-              if (fetchRes.status === 200 && e.request.method === 'GET' && isHttp) {
-                cache.put(e.request, fetchRes.clone());
-              }
+              cache.put(e.request, fetchRes.clone());
+              console.log('💾 Cacheado dinámicamente:', e.request.url);
               return fetchRes;
             });
-          })
-          .catch(() => {
-            if (e.request.headers.get('accept').includes('text/html')) {
-              return caches.match(`${BASE}/home.html`);
-            }
-          })
-      );
+          }
+          return fetchRes;
+        })
+        .catch(() => {
+          // Fallback para páginas HTML
+          if (e.request.destination === 'document' || 
+              e.request.headers.get('accept').includes('text/html')) {
+            return caches.match('./home.html');
+          }
+        });
     })
   );
 });
