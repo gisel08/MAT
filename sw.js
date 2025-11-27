@@ -1,4 +1,4 @@
-const CACHE_STATIC = 'primos-static-v12'; // Nueva versión
+const CACHE_STATIC = 'primos-static-v12'; 
 const CACHE_DYNAMIC = 'primos-dynamic-v2';
 
 const FILES = [

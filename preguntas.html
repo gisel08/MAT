@@ -10,6 +10,7 @@
     body {
       margin: 0;
       font-family: 'Comic Neue', cursive;
+      /* Degradado morado/azul */
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
       color: white;
@@ -74,6 +75,12 @@
       padding: 3rem;
       border-radius: 30px;
     }
+    .final h2 {
+      font-family: 'Fredoka One', cursive; 
+      font-size: 3.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      margin-top: 0;
+    }
     .boton-repetir {
       margin: 2rem auto;
       padding: 1.8rem 4rem;
@@ -85,8 +92,9 @@
       font-family: 'Fredoka One', cursive;
       cursor: pointer;
       box-shadow: 0 15px 35px rgba(255,107,107,0.6);
+      transition: transform 0.3s;
     }
-    .boton-repetir:hover { transform: scale(1.1); }
+    .boton-repetir:hover { transform: scale(1.05); }
   </style>
 </head>
 <body>
@@ -117,27 +125,51 @@
         preguntas_seleccionadas = preguntas_completas.slice(0, MAX_PREGUNTAS); 
         
         mostrar();
+      })
+      .catch(error => {
+        console.error("Error al cargar las preguntas:", error);
+        document.getElementById('quiz').innerHTML = '<div class="card" style="color: red;">Error al cargar las preguntas. Asegúrate de que el archivo leccion-primos.json exista en la carpeta data.</div>';
       });
 
     function mostrar() {
-      // Ahora el límite es la longitud del nuevo array "preguntas_seleccionadas" (que es 10)
+      // Si ya se ha respondido la última pregunta, mostramos los resultados finales.
       if (indice >= preguntas_seleccionadas.length) {
+        
+        const total = preguntas_seleccionadas.length;
+        
+        // --- Cálculo y Determinación del Mensaje Motivacional ---
+        let mensaje;
+        let titulo;
+        
+        if (correctas >= 9) {
+          titulo = "¡FELICIDADES!";
+          mensaje = "¡Tu conocimiento es extraordinario! ¡Perfecto!";
+        } else if (correctas >= 7 && correctas <= 8) {
+          titulo = "¡Muy Bien!";
+          mensaje = "¡Excelente desempeño! Sigue practicando para el 10.";
+        } else { // Menor o igual a 6
+          titulo = "¡Puedes Mejorar!";
+          mensaje = "Sigue estudiando. ¡La práctica hace al maestro!";
+        }
+        
+        // --- Renderizado de la Pantalla Final ---
         document.getElementById('quiz').innerHTML = `
           <div class="card final">
-            <h2>¡FELICIDADES!</h2>
-            <p style="font-size:2.5rem;">Acertaste <strong>${correctas}</strong> de ${preguntas_seleccionadas.length}</p>
+            <h2>${titulo}</h2>
+            <p style="font-size:1.5rem; margin-bottom: 2rem;">${mensaje}</p>
+            <p style="font-size:2.5rem;">Acertaste <strong>${correctas}</strong> de ${total}</p>
             <button class="boton-repetir" onclick="location.reload()">
               Volver a Practicar
             </button>
             <br><br>
-            <a href="home.html" style="color:white; text-decoration:none;">← Volver al inicio</a>
+            <a href="home.html" style="color:white; text-decoration:none; font-weight: bold;">← Volver al inicio</a>
           </div>`;
         return;
       }
 
-      // La lógica ahora usa preguntas_seleccionadas y la variable indice.
+      // --- Renderizado de la Pregunta Actual ---
       const p = preguntas_seleccionadas[indice];
-      // Aseguramos que las opciones se mezclen, aunque solo sean "Sí/No".
+      // Aseguramos que las opciones se mezclen, aunque solo sean "Sí/No", para variar la posición de la respuesta.
       const ops = [...p.opciones].sort(() => Math.random() - 0.5);
 
       document.getElementById('quiz').innerHTML = `
@@ -151,10 +183,16 @@
     }
 
     function responder(sel) {
-      if (sel === preguntas_seleccionadas[indice].correcta) correctas++;
+      // Verifica si la opción seleccionada es la correcta y suma al contador
+      if (sel === preguntas_seleccionadas[indice].correcta) {
+        correctas++;
+      }
+      // Avanza al siguiente índice y llama a mostrar para cargar la siguiente pregunta o los resultados
       indice++;
       mostrar();
     }
+    
+    // Hace la función 'responder' accesible globalmente para el onclick en el HTML.
     window.responder = responder;
 </script>
 </body>
